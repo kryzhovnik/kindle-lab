@@ -1,12 +1,17 @@
 {
-    "updated_at": "2026-11-08",
+    "updated_at": "2026-12-19",
     "license": "CC0-1.0",
     "repo_url": "https://github.com/kryzhovnik/kindle-lab",
     "devices": [
         {
             "id": "paperwhite-2024",
-            "name": "Paperwhite",
+            "name": "Paperwhite 2024",
             "model": "Kindle Paperwhite (12th generation, 2024)"
+        },
+        {
+            "id": "paperwhite-2021",
+            "name": "Paperwhite 2021",
+            "model": "Kindle Paperwhite (11th generation, 2021)"
         },
         {
             "id": "kindle-2024",
@@ -187,6 +192,28 @@
                             "method": "Send to Kindle email"
                         }
                     ]
+                },
+                "paperwhite-2021": {
+                    "verdict": "partly",
+                    "label": "First block only",
+                    "observations": [
+                        {
+                            "firmware": "5.19.2",
+                            "date": "2026-12-17",
+                            "method": "Reader report without a screenshot (issue 1); how the book was sent is not stated"
+                        }
+                    ]
+                },
+                "ios-app": {
+                    "verdict": "partly",
+                    "label": "First block only",
+                    "observations": [
+                        {
+                            "firmware": "7.72",
+                            "date": "2026-12-17",
+                            "method": "Send to Kindle website; reader report with screenshots (issue 1); 7.72 is the version of the app"
+                        }
+                    ]
                 }
             }
         },
@@ -194,7 +221,7 @@
             "id": "full-page-image",
             "group": "Layout",
             "name": "Full-page images",
-            "summary": "The book's CSS never scales an image above its own size, so a 600 px cover fills only part of the screen. A page whose body is one SVG with a viewBox and preserveAspectRatio=\"xMidYMid meet\" around an image scales the picture to the screen and keeps its shape.",
+            "summary": "On a Paperwhite 2024 an img stayed at its own size, so a 600 px cover filled only part of the screen. On a Paperwhite 2021 the same img was scaled up and came out about 7% smaller than the SVG version. A page whose body is one SVG with a viewBox and preserveAspectRatio=\"xMidYMid meet\" around an image scales the picture to the screen and keeps its shape on both.",
             "workaround": "Wrap a full-page picture in an SVG with a viewBox of the image's size.",
             "test_books": [
                 {
@@ -212,6 +239,17 @@
                             "firmware": null,
                             "date": "2026-11-03",
                             "method": "Send to Kindle email"
+                        }
+                    ]
+                },
+                "paperwhite-2021": {
+                    "verdict": "works",
+                    "label": "img scales too",
+                    "observations": [
+                        {
+                            "firmware": "5.19.2",
+                            "date": "2026-12-17",
+                            "method": "Send to Kindle website; reader report with screenshots (issue 2): on a 1236 \u00d7 1648 px screen the SVG frame is 990 \u00d7 1526 px and the img frame 918 \u00d7 1417 px"
                         }
                     ]
                 }
